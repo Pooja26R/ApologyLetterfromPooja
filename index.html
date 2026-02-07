@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batman & Catwoman: A Secret Message</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0c0c14;
+            color: #f0f0f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 58, 173, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(173, 28, 58, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            width: 100%;
+            position: relative;
+        }
+        
+        .batman-logo {
+            font-size: 4rem;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            animation: pulse 3s infinite alternate;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ffd700, #b8860b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .password-section {
+            background: rgba(20, 20, 35, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            border: 2px solid #333355;
+            box-shadow: 0 0 30px rgba(0, 10, 50, 0.7);
+            margin: 20px 0;
+            transition: all 0.5s ease;
+        }
+        
+        .password-section h2 {
+            color: #ffd700;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .password-section h2 i {
+            color: #ff69b4;
+        }
+        
+        .password-input-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 18px 20px;
+            background-color: #0a0a15;
+            border: 2px solid #333355;
+            border-radius: 10px;
+            color: #f0f0f0;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .password-input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .password-hint {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .unlock-btn {
+            background: linear-gradient(135deg, #ffd700, #b8860b);
+            color: #0c0c14;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+        
+        .unlock-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .unlock-btn:active {
+            transform: translateY(0);
+        }
+        
+        .message-section {
+            display: none;
+            background: rgba(20, 20, 35, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 700px;
+            text-align: left;
+            border: 2px solid #333355;
+            box-shadow: 0 0 30px rgba(0, 10, 50, 0.7);
+            margin: 30px 0;
+            line-height: 1.8;
+        }
+        
+        .message-section h2 {
+            color: #ff69b4;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .message-content {
+            font-size: 1.2rem;
+            color: #e0e0ff;
+            margin-bottom: 30px;
+        }
+        
+        .message-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .signature {
+            text-align: right;
+            font-size: 1.4rem;
+            color: #ffd700;
+            font-style: italic;
+            margin-top: 30px;
+        }
+        
+        .photo-section {
+            display: none;
+            background: rgba(20, 20, 35, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            border: 2px solid #333355;
+            box-shadow: 0 0 30px rgba(0, 10, 50, 0.7);
+            margin: 20px 0;
+        }
+        
+        .photo-section h2 {
+            color: #ff69b4;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .ai-photo {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            border: 3px solid #333355;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .photo-description {
+            font-size: 1.2rem;
+            color: #e0e0ff;
+            margin-top: 20px;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+        
+        .batman-catwoman {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .character {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .character-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .batman { color: #ffd700; }
+        .catwoman { color: #ff69b4; }
+        
+        .heart {
+            color: #ff3366;
+            font-size: 2.5rem;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .error-message {
+            color: #ff3366;
+            margin-top: 15px;
+            font-size: 1rem;
+            display: none;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            padding: 20px;
+            width: 100%;
+            border-top: 1px solid #222233;
+        }
+        
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.4); }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .typing {
+            border-right: 3px solid #ffd700;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 4s steps(40, end) forwards, blink 0.75s step-end infinite;
+            margin: 0 auto;
+            max-width: max-content;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #ffd700; }
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            h1 { font-size: 2rem; }
+            .password-section, .message-section, .photo-section { padding: 25px; }
+            .batman-catwoman { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="batman-logo">
+                <i class="fas fa-bat"></i>
+            </div>
+            <h1>Pooja's Secret Message</h1>
+            <p class="subtitle">A message from Catwoman to Batman</p>
+            
+            <div class="batman-catwoman">
+                <div class="character">
+                    <div class="character-icon batman">
+                        <i class="fas fa-mask"></i>
+                    </div>
+                    <div>Batman</div>
+                </div>
+                
+                <div class="heart">
+                    <i class="fas fa-heart"></i>
+                </div>
+                
+                <div class="character">
+                    <div class="character-icon catwoman">
+                        <i class="fas fa-cat"></i>
+                    </div>
+                    <div>Catwoman</div>
+                </div>
+            </div>
+        </header>
+        
+        <section class="password-section fade-in" id="passwordSection">
+            <h2><i class="fas fa-lock"></i> Enter Batcode to Unlock</h2>
+            <p>This message is protected by Pooja's security system. Enter the password to reveal the secret letter.</p>
+            
+            <div class="password-input-container">
+                <input type="password" class="password-input" id="passwordInput" placeholder="Enter batcode here...">
+                <div class="password-hint">Hint: You loves? (Try: pooja)</div>
+            </div>
+            
+            <button class="unlock-btn" id="unlockButton">
+                <i class="fas fa-key"></i> Unlock Secret Message
+            </button>
+            
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i> Incorrect batcode. Try again.
+            </div>
+        </section>
+        
+        <section class="message-section" id="messageSection">
+            <h2><i class="fas fa-scroll"></i> My Dearest Batman</h2>
+            
+            <div class="message-content">
+                <p>My love,</p>
+                
+                <p>I'm truly sorry for what I did. I know you were only worried about me, and that's why you said those things.... but I never meant to hurt you, not even for a second. Hearing that I made you feel hurt honestly shattered my heart. I didn't even realise you were feeling that way, and that makes me feel so ashamed.</p>
+                
+                <p>I'm always careful about the things that could make you sad… but yesterday I don't know what happened. Still, that's not an excuse. I hate that I hurt you this much, and I'm really, really sorry baby.</p>
+                
+                <p>I know how deeply you love and care for me...❤️ and honestly, I've never received this kind of love from anyone before. For so long I didn't have someone this close to my heart… and now I have you. I'm still new to being loved this much, and sometimes I get overwhelmed because your love means everything to me. 🥹🫂</p>
+                
+                <p>Please know that I never want to make you feel upset again. I promise I'll be more mindful and more understanding of your feelings 😘. You are so precious to me, and I love you beyond limits, baby😋.</p>
+                
+                <p class="signature">Always yours,<br>Your Catwoman 💖</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="unlock-btn" id="viewPhotoButton">
+                    <i class="fas fa-camera"></i> See Our World Together
+                </button>
+            </div>
+        </section>
+        
+        <section class="photo-section" id="photoSection">
+            <h2><i class="fas fa-globe-americas"></i> Our World Together</h2>
+            
+            <p style="margin-bottom: 20px; font-size: 1.1rem; color: #aaa; text-align: center;">
+                I created this picture of us in an AI world. I wish we could be like this in real life.
+            </p>
+            
+            <img src="us.jpeg" alt="Batman and Catwoman together" class="ai-photo">
+            
+            <p class="photo-description">
+                We will meet soon and take a picture like this together. Until then, this is how I imagine us in a world where we can be together without any masks, just you and me. 💫
+            </p>
+            
+            <div style="margin-top: 30px; display: flex; justify-content: center; gap: 20px;">
+                <div class="character">
+                    <div class="character-icon batman">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>You</div>
+                </div>
+                
+                <div class="heart">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                
+                <div class="character">
+                    <div class="character-icon catwoman">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>Me</div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>This message will self-destruct after being read. Just kidding! 😊</p>
+            <p>Made with <i class="fas fa-heart" style="color: #ff3366;"></i> for Batman from Catwoman</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('passwordInput');
+            const unlockButton = document.getElementById('unlockButton');
+            const errorMessage = document.getElementById('errorMessage');
+            const passwordSection = document.getElementById('passwordSection');
+            const messageSection = document.getElementById('messageSection');
+            const photoSection = document.getElementById('photoSection');
+            const viewPhotoButton = document.getElementById('viewPhotoButton');
+            
+            // The password is now "pooja" (case-insensitive)
+            const correctPassword = "pooja";
+            
+            // Function to unlock the message
+            unlockButton.addEventListener('click', function() {
+                const enteredPassword = passwordInput.value.trim().toLowerCase();
+                
+                if (enteredPassword === correctPassword) {
+                    // Correct password
+                    passwordSection.style.display = 'none';
+                    messageSection.style.display = 'block';
+                    messageSection.classList.add('fade-in');
+                    
+                    // Add typing effect to message
+                    const messageContent = document.querySelector('.message-content');
+                    messageContent.style.overflow = 'hidden';
+                    
+                    // Scroll to message
+                    messageSection.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    // Wrong password
+                    errorMessage.style.display = 'block';
+                    passwordInput.style.borderColor = '#ff3366';
+                    passwordInput.style.boxShadow = '0 0 15px rgba(255, 51, 102, 0.3)';
+                    
+                    // Shake animation for error
+                    passwordSection.style.animation = 'none';
+                    setTimeout(() => {
+                        passwordSection.style.animation = 'shake 0.5s';
+                    }, 10);
+                    
+                    // Remove shake animation after it plays
+                    setTimeout(() => {
+                        passwordSection.style.animation = '';
+                    }, 500);
+                }
+            });
+            
+            // Allow pressing Enter to submit password
+            passwordInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    unlockButton.click();
+                }
+            });
+            
+            // View photo button
+            viewPhotoButton.addEventListener('click', function() {
+                messageSection.style.display = 'none';
+                photoSection.style.display = 'block';
+                photoSection.classList.add('fade-in');
+                
+                // Scroll to photo
+                photoSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Add CSS for shake animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                    20%, 40%, 60%, 80% { transform: translateX(5px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Easter egg: if they enter "i love you" or "love"
+            passwordInput.addEventListener('input', function() {
+                const value = passwordInput.value.toLowerCase().trim();
+                if (value === 'i love you' || value === 'love') {
+                    passwordInput.style.borderColor = '#ff69b4';
+                    passwordInput.style.boxShadow = '0 0 15px rgba(255, 105, 180, 0.3)';
+                } else {
+                    passwordInput.style.borderColor = '#333355';
+                    passwordInput.style.boxShadow = 'none';
+                }
+            });
+            
+            // Also accept "mohanlovespooja" as a password (for compatibility)
+            passwordInput.addEventListener('input', function() {
+                const value = passwordInput.value.toLowerCase().trim();
+                if (value === 'mohanlovespooja') {
+                    // Auto-unlock if they type this
+                    setTimeout(() => {
+                        passwordSection.style.display = 'none';
+                        messageSection.style.display = 'block';
+                        messageSection.classList.add('fade-in');
+                        messageSection.scrollIntoView({ behavior: 'smooth' });
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
